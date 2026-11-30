@@ -35,10 +35,10 @@ public class ExportacionService {
         return mapper;
     }
 
-    public Path exportarJSON(List<?> lista, String nombre) {
+    public Path exportarJSON(Object datos, String nombre) {
         Path fichero = rutaFichero(nombre, "json");
         try {
-            json.writeValue(fichero.toFile(), lista);
+            json.writeValue(fichero.toFile(), datos);
         } catch (IOException e) {
             throw new RefugioException("No se pudo crear el fichero JSON.", e);
         }
@@ -52,6 +52,17 @@ public class ExportacionService {
         raiz.set(elemento, xml.valueToTree(lista));
         try {
             xml.writer().withRootName(nombre).writeValue(fichero.toFile(), raiz);
+        } catch (IOException e) {
+            throw new RefugioException("No se pudo crear el fichero XML.", e);
+        }
+        return fichero;
+    }
+
+    // Para un objeto que no es una lista (los metadatos): el objeto es la raíz del XML
+    public Path exportarXML(Object datos, String nombre) {
+        Path fichero = rutaFichero(nombre, "xml");
+        try {
+            xml.writer().withRootName(nombre).writeValue(fichero.toFile(), datos);
         } catch (IOException e) {
             throw new RefugioException("No se pudo crear el fichero XML.", e);
         }

@@ -9,15 +9,17 @@ public class MenuPrincipal extends MenuBase {
     private final MenuAdoptantes menuAdoptantes;
     private final MenuAdopciones menuAdopciones;
     private final MenuRefugio menuRefugio;
+    private final MenuMetadatos menuMetadatos;
 
     public MenuPrincipal(RefugioService refugioService, MenuAnimales menuAnimales, MenuAdoptantes menuAdoptantes,
-                         MenuAdopciones menuAdopciones, MenuRefugio menuRefugio) {
+                         MenuAdopciones menuAdopciones, MenuRefugio menuRefugio, MenuMetadatos menuMetadatos) {
         super("MENÚ PRINCIPAL", "Salir");
         this.refugioService = refugioService;
         this.menuAnimales = menuAnimales;
         this.menuAdoptantes = menuAdoptantes;
         this.menuAdopciones = menuAdopciones;
         this.menuRefugio = menuRefugio;
+        this.menuMetadatos = menuMetadatos;
     }
 
     @Override
@@ -32,7 +34,8 @@ public class MenuPrincipal extends MenuBase {
                 "Gestión de animales",
                 "Gestión de adoptantes",
                 "Gestión de adopciones",
-                "Datos del refugio"
+                "Datos del refugio",
+                "Metadatos de la base de datos"
         };
     }
 
@@ -43,6 +46,7 @@ public class MenuPrincipal extends MenuBase {
             case 2 -> menuAdoptantes.mostrar();
             case 3 -> menuAdopciones.mostrar();
             case 4 -> menuRefugio.mostrar();
+            case 5 -> menuMetadatos.mostrar();
         }
     }
 

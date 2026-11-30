@@ -3,15 +3,18 @@ package org.example;
 import org.example.repository.AdopcionRepository;
 import org.example.repository.AdoptanteRepository;
 import org.example.repository.AnimalRepository;
+import org.example.repository.MetadatosRepository;
 import org.example.repository.RefugioRepository;
 import org.example.service.AdopcionService;
 import org.example.service.AdoptanteService;
 import org.example.service.AnimalService;
 import org.example.service.ExportacionService;
+import org.example.service.MetadatosService;
 import org.example.service.RefugioService;
 import org.example.ui.MenuAdopciones;
 import org.example.ui.MenuAdoptantes;
 import org.example.ui.MenuAnimales;
+import org.example.ui.MenuMetadatos;
 import org.example.ui.MenuPrincipal;
 import org.example.ui.MenuRefugio;
 import org.example.util.MongoUtil;
@@ -20,9 +23,7 @@ public class Main {
 
     public static void main(String[] args) {
         System.out.println("""
-                ╔══════════════════════════════════════╗
-                ║     REFUGIO DE ANIMALES - MONGODB    ║
-                ╚══════════════════════════════════════╝""");
+                ║     REFUGIO DE ANIMALES     ║""");
         System.out.println("Conectando con MongoDB...");
 
         try {
@@ -43,6 +44,7 @@ public class Main {
             AdoptanteService adoptanteService = new AdoptanteService(adoptanteRepository, adopcionRepository);
             AdopcionService adopcionService = new AdopcionService(adopcionRepository, animalRepository, adoptanteRepository);
             RefugioService refugioService = new RefugioService(new RefugioRepository());
+            MetadatosService metadatosService = new MetadatosService(new MetadatosRepository());
             ExportacionService exportacionService = new ExportacionService();
 
             refugioService.crearSiNoExiste();
@@ -52,7 +54,8 @@ public class Main {
                     new MenuAnimales(animalService, exportacionService),
                     new MenuAdoptantes(adoptanteService, adopcionService, exportacionService),
                     new MenuAdopciones(adopcionService, exportacionService),
-                    new MenuRefugio(refugioService)
+                    new MenuRefugio(refugioService),
+                    new MenuMetadatos(metadatosService, exportacionService)
             );
 
             menuPrincipal.mostrar();
