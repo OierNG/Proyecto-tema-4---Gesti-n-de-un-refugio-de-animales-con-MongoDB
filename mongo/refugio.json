@@ -1,0 +1,11 @@
+[
+  {
+    "_id": "refugio",
+    "nombre": "Refugio de Animales",
+    "cif": "G12345678",
+    "direccion": "Calle Mayor 1, 20001 Donostia",
+    "telefono": "943000000",
+    "email": "info@refugio.org",
+    "fechaApertura": { "$date": "2015-01-01T00:00:00Z" }
+  }
+]

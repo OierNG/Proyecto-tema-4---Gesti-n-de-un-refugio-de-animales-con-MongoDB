@@ -1,1 +1,65 @@
-"# Proyecto-tema-4---Gesti-n-de-un-refugio-de-animales-con-MongoDB" 
+# Gestión de un refugio de animales
+
+Aplicación de consola en Java + MongoDB para gestionar los animales, adoptantes y
+adopciones de un refugio.
+
+## Tecnologías
+- Java 17
+- MongoDB 8 (MongoDB Java Driver, sin ORM/ODM)
+- Jackson (exportación a JSON y XML)
+- Maven
+- IntelliJ IDEA
+
+## Estructura del repositorio
+```
+docker-compose.yml          MongoDB (puerto 27017) + mongo-express (puerto 8081)
+mongo/
+  init.js                   crea la BD "refugio", los índices y carga los datos iniciales
+  refugio.json              datos del refugio
+  animales.json             animales con su historial médico
+  adoptantes.json           adoptantes con sus preferencias
+  adopciones.json           adopciones con su seguimiento
+Proyecto4_Chej_eta_Oier/    proyecto Maven de IntelliJ
+```
+
+## Puesta en marcha
+
+### 1. Arrancar MongoDB
+
+**Con Docker** (desde la raíz del repositorio):
+```bash
+docker compose up -d
+```
+La primera vez que se crea el contenedor se ejecuta `mongo/init.js` y se cargan los datos.
+Para volver a empezar con los datos iniciales hay que borrar el volumen:
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+**Con MongoDB Community Server instalado en local** (desde la raíz del repositorio):
+```bash
+mongosh -u admin -p admin123 --authenticationDatabase admin mongo/init.js
+```
+La aplicación se conecta con el usuario `admin` / `admin123` (ver `util/MongoUtil.java`).
+
+### 2. Ejecutar la aplicación
+1. Abrir la carpeta `Proyecto4_Chej_eta_Oier` en IntelliJ como proyecto Maven.
+2. Esperar a que descargue las dependencias del `pom.xml`.
+3. Ejecutar `org.example.Main`.
+
+Los ficheros exportados se guardan en la carpeta `exportaciones/`.
+
+## Base de datos
+Base de datos `refugio`:
+
+| Colección   | Contenido                                                                 |
+|-------------|---------------------------------------------------------------------------|
+| refugio     | un único documento con los datos del refugio                              |
+| animales    | `historialMedico` es un array de documentos embebidos                     |
+| adoptantes  | `preferencias` es un documento embebido; índice único sobre `dni`         |
+| adopciones  | referencias `animalId` y `adoptanteId`; `seguimiento` es un array embebido |
+| contadores  | último id usado en cada colección (ids autoincrementales)                 |
+
+Las bajas pueden ser físicas (se borra el documento) o lógicas (`eliminado: true`).
+Un animal o adoptante que tiene adopciones no se puede borrar físicamente.

@@ -1,0 +1,52 @@
+[
+  {
+    "_id": 1, "nombre": "Luna", "especie": "Perro", "raza": "Labrador", "edad": 3, "sexo": "Hembra",
+    "descripcion": "Muy cariñosa y tranquila, se lleva bien con niños",
+    "fechaIngreso": { "$date": "2026-03-10T00:00:00Z" }, "estado": "DISPONIBLE",
+    "historialMedico": [
+      { "fecha": { "$date": "2026-03-11T00:00:00Z" }, "tipo": "Revisión", "descripcion": "Revisión de entrada, buen estado general", "veterinario": "Ane Etxeberria" },
+      { "fecha": { "$date": "2026-03-20T00:00:00Z" }, "tipo": "Vacuna", "descripcion": "Vacuna de la rabia", "veterinario": "Ane Etxeberria" }
+    ],
+    "eliminado": false
+  },
+  {
+    "_id": 2, "nombre": "Max", "especie": "Perro", "raza": "Pastor alemán", "edad": 5, "sexo": "Macho",
+    "descripcion": "Activo, necesita paseos largos",
+    "fechaIngreso": { "$date": "2026-01-15T00:00:00Z" }, "estado": "ADOPTADO",
+    "historialMedico": [
+      { "fecha": { "$date": "2026-01-16T00:00:00Z" }, "tipo": "Desparasitación", "descripcion": "Desparasitación interna y externa", "veterinario": "Mikel Arana" }
+    ],
+    "eliminado": false
+  },
+  {
+    "_id": 3, "nombre": "Michi", "especie": "Gato", "raza": "Común europeo", "edad": 2, "sexo": "Hembra",
+    "descripcion": "Independiente, acostumbrada a vivir en piso",
+    "fechaIngreso": { "$date": "2026-05-02T00:00:00Z" }, "estado": "RESERVADO",
+    "historialMedico": [],
+    "eliminado": false
+  },
+  {
+    "_id": 4, "nombre": "Rocky", "especie": "Perro", "raza": "Bulldog francés", "edad": 7, "sexo": "Macho",
+    "descripcion": "Tranquilo, problemas respiratorios leves",
+    "fechaIngreso": { "$date": "2026-08-21T00:00:00Z" }, "estado": "EN_TRATAMIENTO",
+    "historialMedico": [
+      { "fecha": { "$date": "2026-08-22T00:00:00Z" }, "tipo": "Diagnóstico", "descripcion": "Síndrome braquicéfalo leve", "veterinario": "Mikel Arana" },
+      { "fecha": { "$date": "2026-09-05T00:00:00Z" }, "tipo": "Tratamiento", "descripcion": "Inicio de tratamiento antiinflamatorio", "veterinario": "Mikel Arana" }
+    ],
+    "eliminado": false
+  },
+  {
+    "_id": 5, "nombre": "Nala", "especie": "Gato", "raza": "Siamés", "edad": 1, "sexo": "Hembra",
+    "descripcion": "Juguetona y sociable",
+    "fechaIngreso": { "$date": "2026-10-03T00:00:00Z" }, "estado": "DISPONIBLE",
+    "historialMedico": [],
+    "eliminado": false
+  },
+  {
+    "_id": 6, "nombre": "Coco", "especie": "Conejo", "raza": "Belier", "edad": 2, "sexo": "Macho",
+    "descripcion": "Dócil, le gusta que le cojan en brazos",
+    "fechaIngreso": { "$date": "2026-11-12T00:00:00Z" }, "estado": "DISPONIBLE",
+    "historialMedico": [],
+    "eliminado": false
+  }
+]

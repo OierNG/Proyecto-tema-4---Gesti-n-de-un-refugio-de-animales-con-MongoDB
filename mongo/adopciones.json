@@ -1,0 +1,29 @@
+[
+  {
+    "_id": 1, "animalId": 2, "adoptanteId": 1,
+    "fechaSolicitud": { "$date": "2026-02-05T00:00:00Z" },
+    "fechaResolucion": { "$date": "2026-02-12T00:00:00Z" },
+    "estado": "APROBADA", "observaciones": "Tiene jardín y experiencia con perros grandes",
+    "seguimiento": [
+      { "fecha": { "$date": "2026-03-12T00:00:00Z" }, "descripcion": "Visita al mes: Max se ha adaptado bien" },
+      { "fecha": { "$date": "2026-08-12T00:00:00Z" }, "descripcion": "Visita a los seis meses: todo correcto" }
+    ],
+    "eliminado": false
+  },
+  {
+    "_id": 2, "animalId": 3, "adoptanteId": 2,
+    "fechaSolicitud": { "$date": "2026-11-20T00:00:00Z" },
+    "fechaResolucion": null,
+    "estado": "PENDIENTE", "observaciones": "Pendiente de entrevista",
+    "seguimiento": [],
+    "eliminado": false
+  },
+  {
+    "_id": 3, "animalId": 1, "adoptanteId": 3,
+    "fechaSolicitud": { "$date": "2026-04-20T00:00:00Z" },
+    "fechaResolucion": { "$date": "2026-04-27T00:00:00Z" },
+    "estado": "RECHAZADA", "observaciones": "El contrato de alquiler no permite mascotas",
+    "seguimiento": [],
+    "eliminado": false
+  }
+]

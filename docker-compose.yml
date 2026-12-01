@@ -11,6 +11,7 @@ services:
       - "27017:27017"
     volumes:
       - mongodb_data:/data/db
+      - ./mongo:/docker-entrypoint-initdb.d:ro   # init.js carga los datos la primera vez
 
   mongo-express:
     image: mongo-express:latest

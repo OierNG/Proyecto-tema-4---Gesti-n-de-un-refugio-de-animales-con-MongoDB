@@ -1,0 +1,23 @@
+[
+  {
+    "_id": 1, "dni": "12345678Z", "nombre": "Jon", "apellidos": "Agirre Lasa", "telefono": "600111222",
+    "direccion": "Avenida de la Libertad 10, Donostia", "email": "jon.agirre@email.com",
+    "fechaRegistro": { "$date": "2026-02-01T00:00:00Z" },
+    "preferencias": { "especie": "Perro", "sexo": "Macho", "edadMaxima": 6 },
+    "eliminado": false
+  },
+  {
+    "_id": 2, "dni": "87654321X", "nombre": "Maite", "apellidos": "Gómez Urrutia", "telefono": "611333444",
+    "direccion": "Calle San Martín 25, Donostia", "email": "maite.gomez@email.com",
+    "fechaRegistro": { "$date": "2026-05-10T00:00:00Z" },
+    "preferencias": { "especie": "Gato", "sexo": "Hembra", "edadMaxima": 4 },
+    "eliminado": false
+  },
+  {
+    "_id": 3, "dni": "X1234567L", "nombre": "Laura", "apellidos": "Martín Ruiz", "telefono": "622555666",
+    "direccion": "Paseo de Colón 3, Irun", "email": "laura.martin@email.com",
+    "fechaRegistro": { "$date": "2026-04-18T00:00:00Z" },
+    "preferencias": { "especie": "Perro", "sexo": "Hembra", "edadMaxima": 5 },
+    "eliminado": false
+  }
+]
