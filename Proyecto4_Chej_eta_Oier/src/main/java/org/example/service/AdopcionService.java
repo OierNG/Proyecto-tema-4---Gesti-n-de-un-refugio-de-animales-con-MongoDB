@@ -105,6 +105,19 @@ public class AdopcionService {
         return repository.listarTodos();
     }
 
+    // El animal y el adoptante son referencias: primero se buscan sus ids y luego las adopciones que apuntan a ellos
+    public List<Adopcion> buscar(String nombreAnimal, String dniAdoptante, LocalDate desde, LocalDate hasta,
+                                 EstadoAdopcion estado) {
+        if (desde != null && hasta != null && desde.isAfter(hasta)) {
+            throw new ValidacionException("La fecha inicial no puede ser posterior a la final.");
+        }
+        List<Integer> animalIds = nombreAnimal == null ? null
+                : animalRepository.buscar(nombreAnimal, null, null, null, null, null).stream().map(Animal::getId).toList();
+        List<Integer> adoptanteIds = dniAdoptante == null ? null
+                : adoptanteRepository.buscar(null, null, dniAdoptante.toUpperCase(), null, null).stream().map(Adoptante::getId).toList();
+        return repository.buscar(animalIds, adoptanteIds, desde, hasta, estado);
+    }
+
     public List<Adopcion> buscarPorAdoptante(int idAdoptante) {
         return repository.buscarPorAdoptante(idAdoptante);
     }

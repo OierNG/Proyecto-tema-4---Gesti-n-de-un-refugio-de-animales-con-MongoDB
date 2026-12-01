@@ -4,6 +4,7 @@ import org.example.exception.EntidadNoEncontradaException;
 import org.example.exception.IntegridadException;
 import org.example.exception.ValidacionException;
 import org.example.model.Animal;
+import org.example.model.EstadoAnimal;
 import org.example.model.RegistroMedico;
 import org.example.repository.AdopcionRepository;
 import org.example.repository.AnimalRepository;
@@ -48,6 +49,14 @@ public class AnimalService {
                     + " adopción(es) asociada(s). Solo se puede marcar como eliminado.");
         }
         repository.eliminarPorId(id);
+    }
+
+    public List<Animal> buscar(String nombre, String especie, String raza, Integer edadMinima, Integer edadMaxima,
+                               EstadoAnimal estado) {
+        if (edadMinima != null && edadMaxima != null && edadMinima > edadMaxima) {
+            throw new ValidacionException("La edad mínima no puede ser mayor que la máxima.");
+        }
+        return repository.buscar(nombre, especie, raza, edadMinima, edadMaxima, estado);
     }
 
     public void anadirRegistroMedico(int id, RegistroMedico registro) {

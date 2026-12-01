@@ -54,6 +54,11 @@ public class AdoptanteService {
                 .orElseThrow(() -> new EntidadNoEncontradaException("No existe ningún adoptante con id " + id + "."));
     }
 
+    public List<Adoptante> buscar(String nombre, String apellidos, String dni, String especiePreferida,
+                                  String sexoPreferido) {
+        return repository.buscar(nombre, apellidos, dni == null ? null : dni.toUpperCase(), especiePreferida, sexoPreferido);
+    }
+
     public boolean existeDni(String dni, int idExcluido) {
         return repository.existeDni(dni.toUpperCase(), idExcluido);
     }

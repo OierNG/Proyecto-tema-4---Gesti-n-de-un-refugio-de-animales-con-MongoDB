@@ -1,8 +1,12 @@
 package org.example.repository;
 
 import org.bson.Document;
+import org.bson.conversions.Bson;
 import org.example.model.Adoptante;
 import org.example.model.Preferencias;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static com.mongodb.client.model.Filters.and;
 import static com.mongodb.client.model.Filters.eq;
@@ -23,6 +27,18 @@ public class AdoptanteRepository extends RepositorioBase<Adoptante> {
     // Se excluye el propio adoptante para poder modificarlo sin cambiar el DNI
     public boolean existeDni(String dni, int idExcluido) {
         return contar(and(eq("dni", dni), ne("_id", idExcluido))) > 0;
+    }
+
+    // El DNI se busca exacto para aprovechar su índice único; las preferencias son campos del documento embebido
+    public List<Adoptante> buscar(String nombre, String apellidos, String dni, String especiePreferida,
+                                  String sexoPreferido) {
+        List<Bson> filtros = new ArrayList<>();
+        contiene(filtros, "nombre", nombre);
+        contiene(filtros, "apellidos", apellidos);
+        igual(filtros, "dni", dni);
+        contiene(filtros, "preferencias.especie", especiePreferida);
+        igual(filtros, "preferencias.sexo", sexoPreferido);
+        return buscar(filtros);
     }
 
     @Override

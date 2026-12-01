@@ -2,11 +2,13 @@ package org.example.repository;
 
 import com.mongodb.client.model.Updates;
 import org.bson.Document;
+import org.bson.conversions.Bson;
 import org.example.model.Animal;
 import org.example.model.EstadoAnimal;
 import org.example.model.RegistroMedico;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static com.mongodb.client.model.Filters.eq;
 
@@ -26,6 +28,18 @@ public class AnimalRepository extends RepositorioBase<Animal> {
     public void anadirRegistroMedico(int idAnimal, RegistroMedico registro) {
         ejecutar(coleccion -> coleccion.updateOne(eq("_id", idAnimal),
                 Updates.push("historialMedico", aDocumento(registro))));
+    }
+
+    // Nombre, especie y raza: contiene el texto, sin distinguir mayúsculas. Edad y estado usan sus índices
+    public List<Animal> buscar(String nombre, String especie, String raza, Integer edadMinima, Integer edadMaxima,
+                               EstadoAnimal estado) {
+        List<Bson> filtros = new ArrayList<>();
+        contiene(filtros, "nombre", nombre);
+        contiene(filtros, "especie", especie);
+        contiene(filtros, "raza", raza);
+        entre(filtros, "edad", edadMinima, edadMaxima);
+        igual(filtros, "estado", estado == null ? null : estado.name());
+        return buscar(filtros);
     }
 
     public void cambiarEstado(int idAnimal, EstadoAnimal estado) {

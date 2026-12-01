@@ -23,10 +23,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 import static com.mongodb.client.model.Filters.and;
 import static com.mongodb.client.model.Filters.eq;
+import static com.mongodb.client.model.Filters.gte;
+import static com.mongodb.client.model.Filters.lte;
 import static com.mongodb.client.model.Filters.ne;
+import static com.mongodb.client.model.Filters.regex;
 
 // Operaciones CRUD comunes a todas las colecciones. Cada repositorio hijo solo define la conversión objeto <-> Document
 public abstract class RepositorioBase<T> {
@@ -80,6 +84,26 @@ public abstract class RepositorioBase<T> {
             coleccion.find(filtro).sort(Sorts.ascending("_id")).forEach(documento -> lista.add(aEntidad(documento)));
             return lista;
         });
+    }
+
+    // Búsquedas con varios criterios: se combinan todos con $and
+    protected List<T> buscar(List<Bson> filtros) {
+        filtros.add(NO_ELIMINADO);
+        return buscar(and(filtros));
+    }
+
+    // Si el valor es null el criterio no se aplica
+    protected static void contiene(List<Bson> filtros, String campo, String texto) {
+        if (texto != null) filtros.add(regex(campo, Pattern.quote(texto), "i"));
+    }
+
+    protected static void igual(List<Bson> filtros, String campo, Object valor) {
+        if (valor != null) filtros.add(eq(campo, valor));
+    }
+
+    protected static void entre(List<Bson> filtros, String campo, Object desde, Object hasta) {
+        if (desde != null) filtros.add(gte(campo, desde));
+        if (hasta != null) filtros.add(lte(campo, hasta));
     }
 
     protected long contar(Bson filtro) {

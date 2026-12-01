@@ -34,6 +34,7 @@ public class MenuAdoptantes extends MenuBase {
                 "Baja de adoptante",
                 "Modificar adoptante",
                 "Listar adoptantes",
+                "Buscar adoptantes",
                 "Ver ficha",
                 "Ver solicitudes y adopciones",
                 "Exportar adoptantes (JSON / XML)"
@@ -47,9 +48,10 @@ public class MenuAdoptantes extends MenuBase {
             case 2 -> baja();
             case 3 -> modificar();
             case 4 -> mostrarLista(service.listarTodos());
-            case 5 -> verFicha();
-            case 6 -> verAdopciones();
-            case 7 -> exportar(exportacionService, service.listarTodos(), "adoptantes", "adoptante");
+            case 5 -> buscar();
+            case 6 -> verFicha();
+            case 7 -> verAdopciones();
+            case 8 -> exportar(exportacionService, service.listarTodos(), "adoptantes", "adoptante");
         }
     }
 
@@ -108,6 +110,16 @@ public class MenuAdoptantes extends MenuBase {
 
         service.modificar(adoptante);
         exito("Adoptante modificado.");
+    }
+
+    private void buscar() {
+        System.out.println("Pulsa Enter en los campos por los que no quieras filtrar.");
+        mostrarLista(service.buscar(
+                Consola.leerFiltroTexto("Nombre: "),
+                Consola.leerFiltroTexto("Apellidos: "),
+                Consola.leerFiltroTexto("DNI/NIE: "),
+                Consola.leerFiltroTexto("Especie preferida: "),
+                Consola.elegirFiltro("Sexo preferido:", AdoptanteService.SEXOS_PREFERIDOS)));
     }
 
     private void verFicha() {

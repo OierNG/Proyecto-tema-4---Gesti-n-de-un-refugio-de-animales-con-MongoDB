@@ -26,6 +26,7 @@ public class MenuAdopciones extends MenuBase {
                 "Baja de adopción",
                 "Modificar adopción",
                 "Listar adopciones",
+                "Buscar adopciones",
                 "Ver detalle (animal y adoptante)",
                 "Aprobar / rechazar solicitud",
                 "Añadir seguimiento",
@@ -40,10 +41,11 @@ public class MenuAdopciones extends MenuBase {
             case 2 -> baja();
             case 3 -> modificar();
             case 4 -> mostrarLista(service.listarTodos());
-            case 5 -> verDetalle();
-            case 6 -> resolver();
-            case 7 -> anadirSeguimiento();
-            case 8 -> exportar(exportacionService, service.listarTodos(), "adopciones", "adopcion");
+            case 5 -> buscar();
+            case 6 -> verDetalle();
+            case 7 -> resolver();
+            case 8 -> anadirSeguimiento();
+            case 9 -> exportar(exportacionService, service.listarTodos(), "adopciones", "adopcion");
         }
     }
 
@@ -101,6 +103,16 @@ public class MenuAdopciones extends MenuBase {
                 new EstadoAdopcion[]{EstadoAdopcion.APROBADA, EstadoAdopcion.RECHAZADA});
         EstadoAnimal estadoAnimal = service.resolver(adopcion.getId(), resolucion);
         exito("Solicitud " + resolucion + ". El animal pasa a " + estadoAnimal + ".");
+    }
+
+    private void buscar() {
+        System.out.println("Pulsa Enter en los campos por los que no quieras filtrar.");
+        mostrarLista(service.buscar(
+                Consola.leerFiltroTexto("Nombre del animal: "),
+                Consola.leerFiltroTexto("DNI/NIE del adoptante: "),
+                Consola.leerFiltroFecha("Solicitud desde"),
+                Consola.leerFiltroFecha("Solicitud hasta"),
+                Consola.elegirFiltro("Estado:", EstadoAdopcion.values())));
     }
 
     private void anadirSeguimiento() {

@@ -56,9 +56,9 @@ Base de datos `refugio`:
 | Colección   | Contenido                                                                 |
 |-------------|---------------------------------------------------------------------------|
 | refugio     | un único documento con los datos del refugio                              |
-| animales    | `historialMedico` es un array de documentos embebidos                     |
+| animales    | `historialMedico` es un array embebido; índices sobre `estado` y `edad`   |
 | adoptantes  | `preferencias` es un documento embebido; índice único sobre `dni`         |
-| adopciones  | referencias `animalId` y `adoptanteId`; `seguimiento` es un array embebido |
+| adopciones  | referencias `animalId` y `adoptanteId`; `seguimiento` es un array embebido; índices sobre `animalId`, `adoptanteId`, `estado` y `fechaSolicitud` |
 | contadores  | último id usado en cada colección (ids autoincrementales)                 |
 
 Las bajas pueden ser físicas (se borra el documento) o lógicas (`eliminado: true`).

@@ -25,6 +25,7 @@ public class MenuAnimales extends MenuBase {
                 "Baja de animal",
                 "Modificar animal",
                 "Listar animales",
+                "Buscar animales",
                 "Ver ficha e historial médico",
                 "Añadir registro médico",
                 "Exportar animales (JSON / XML)"
@@ -38,9 +39,10 @@ public class MenuAnimales extends MenuBase {
             case 2 -> baja();
             case 3 -> modificar();
             case 4 -> mostrarLista(service.listarTodos());
-            case 5 -> verFicha();
-            case 6 -> anadirRegistroMedico();
-            case 7 -> exportar(exportacionService, service.listarTodos(), "animales", "animal");
+            case 5 -> buscar();
+            case 6 -> verFicha();
+            case 7 -> anadirRegistroMedico();
+            case 8 -> exportar(exportacionService, service.listarTodos(), "animales", "animal");
         }
     }
 
@@ -87,6 +89,17 @@ public class MenuAnimales extends MenuBase {
 
         service.modificar(animal);
         exito("Animal modificado.");
+    }
+
+    private void buscar() {
+        System.out.println("Pulsa Enter en los campos por los que no quieras filtrar.");
+        mostrarLista(service.buscar(
+                Consola.leerFiltroTexto("Nombre: "),
+                Consola.leerFiltroTexto("Especie: "),
+                Consola.leerFiltroTexto("Raza: "),
+                Consola.leerFiltroEntero("Edad mínima: ", 0, AnimalService.EDAD_MAXIMA),
+                Consola.leerFiltroEntero("Edad máxima: ", 0, AnimalService.EDAD_MAXIMA),
+                Consola.elegirFiltro("Estado:", EstadoAnimal.values())));
     }
 
     private void verFicha() {

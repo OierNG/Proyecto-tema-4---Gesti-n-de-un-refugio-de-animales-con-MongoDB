@@ -2,15 +2,18 @@ package org.example.repository;
 
 import com.mongodb.client.model.Updates;
 import org.bson.Document;
+import org.bson.conversions.Bson;
 import org.example.model.Adopcion;
 import org.example.model.EstadoAdopcion;
 import org.example.model.Seguimiento;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import static com.mongodb.client.model.Filters.and;
 import static com.mongodb.client.model.Filters.eq;
+import static com.mongodb.client.model.Filters.in;
 
 public class AdopcionRepository extends RepositorioBase<Adopcion> {
 
@@ -26,6 +29,17 @@ public class AdopcionRepository extends RepositorioBase<Adopcion> {
 
     public List<Adopcion> buscarPorAdoptante(int idAdoptante) {
         return buscar(and(eq("adoptanteId", idAdoptante), NO_ELIMINADO));
+    }
+
+    // animalIds / adoptanteIds: ids de los animales o adoptantes encontrados ($in). null = no filtrar
+    public List<Adopcion> buscar(List<Integer> animalIds, List<Integer> adoptanteIds, LocalDate desde, LocalDate hasta,
+                                 EstadoAdopcion estado) {
+        List<Bson> filtros = new ArrayList<>();
+        if (animalIds != null) filtros.add(in("animalId", animalIds));
+        if (adoptanteIds != null) filtros.add(in("adoptanteId", adoptanteIds));
+        entre(filtros, "fechaSolicitud", aDate(desde), aDate(hasta));
+        igual(filtros, "estado", estado == null ? null : estado.name());
+        return buscar(filtros);
     }
 
     // Cuenta también las marcadas como eliminadas: el documento sigue existiendo y apunta al animal/adoptante

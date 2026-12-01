@@ -35,6 +35,12 @@ public class MongoUtil {
         bd.getCollection("adoptantes").createIndex(Indexes.ascending("dni"), new IndexOptions().unique(true));
         bd.getCollection("adopciones").createIndex(Indexes.ascending("animalId"));
         bd.getCollection("adopciones").createIndex(Indexes.ascending("adoptanteId"));
+
+        // Índices para las búsquedas
+        bd.getCollection("animales").createIndex(Indexes.ascending("estado"));
+        bd.getCollection("animales").createIndex(Indexes.ascending("edad"));
+        bd.getCollection("adopciones").createIndex(Indexes.ascending("estado"));
+        bd.getCollection("adopciones").createIndex(Indexes.ascending("fechaSolicitud"));
     }
 
     public static void cerrar() {

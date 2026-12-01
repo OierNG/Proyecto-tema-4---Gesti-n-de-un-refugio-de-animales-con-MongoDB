@@ -174,6 +174,55 @@ public class Consola {
         return opcion == 0 ? valorActual : opciones[opcion - 1];
     }
 
+    // Para búsquedas: Enter = no filtrar por ese campo (devuelve null)
+    public static String leerFiltroTexto(String mensaje) {
+        String texto = leerLinea(mensaje);
+        return texto.isEmpty() ? null : texto;
+    }
+
+    public static Integer leerFiltroEntero(String mensaje, int minimo, int maximo) {
+        while (true) {
+            String texto = leerLinea(mensaje);
+            if (texto.isEmpty()) {
+                return null;
+            }
+            try {
+                int numero = Integer.parseInt(texto);
+                if (numero >= minimo && numero <= maximo) {
+                    return numero;
+                }
+                error("Debe estar entre " + minimo + " y " + maximo + ".");
+            } catch (NumberFormatException e) {
+                error("'" + texto + "' no es un número entero.");
+            }
+        }
+    }
+
+    public static LocalDate leerFiltroFecha(String mensaje) {
+        while (true) {
+            String texto = leerLinea(mensaje + " (dd/mm/aaaa): ");
+            if (texto.isEmpty()) {
+                return null;
+            }
+            try {
+                return LocalDate.parse(texto, FORMATO_FECHA);
+            } catch (DateTimeParseException e) {
+                error("Fecha no válida. Formato: dd/mm/aaaa (ej: 05/11/2026).");
+            }
+        }
+    }
+
+    // 0 = cualquiera (devuelve null)
+    public static <E> E elegirFiltro(String mensaje, E[] opciones) {
+        System.out.println(mensaje);
+        for (int i = 0; i < opciones.length; i++) {
+            System.out.println("  " + (i + 1) + ". " + opciones[i]);
+        }
+        System.out.println("  0. Cualquiera");
+        int opcion = leerEntero("Opción: ", 0, opciones.length);
+        return opcion == 0 ? null : opciones[opcion - 1];
+    }
+
     public static boolean confirmar(String mensaje) {
         while (true) {
             String respuesta = leerLinea(mensaje + " (s/n): ").toLowerCase();

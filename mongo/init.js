@@ -23,6 +23,12 @@ db.adoptantes.createIndex({ dni: 1 }, { unique: true });
 db.adopciones.createIndex({ animalId: 1 });
 db.adopciones.createIndex({ adoptanteId: 1 });
 
+// Índices para las búsquedas
+db.animales.createIndex({ estado: 1 });
+db.animales.createIndex({ edad: 1 });
+db.adopciones.createIndex({ estado: 1 });
+db.adopciones.createIndex({ fechaSolicitud: 1 });
+
 // Contadores de los ids autoincrementales (RepositorioBase.siguienteId)
 db.contadores.drop();
 db.contadores.insertMany([
