@@ -95,6 +95,15 @@ public abstract class MenuBase {
         exito("Exportado en: " + fichero.toAbsolutePath());
     }
 
+    // Para un objeto que no es una lista (metadatos, estadísticas)
+    protected void exportar(ExportacionService exportacionService, Object datos, String nombre) {
+        int formato = Consola.leerEntero("Formato (1 = JSON, 2 = XML): ", 1, 2);
+        Path fichero = formato == 1
+                ? exportacionService.exportarJSON(datos, nombre)
+                : exportacionService.exportarXML(datos, nombre);
+        exito("Exportado en: " + fichero.toAbsolutePath());
+    }
+
     protected void exito(String mensaje) {
         System.out.println("  ✓ " + mensaje);
     }

@@ -3,17 +3,20 @@ package org.example;
 import org.example.repository.AdopcionRepository;
 import org.example.repository.AdoptanteRepository;
 import org.example.repository.AnimalRepository;
+import org.example.repository.EstadisticasRepository;
 import org.example.repository.MetadatosRepository;
 import org.example.repository.RefugioRepository;
 import org.example.service.AdopcionService;
 import org.example.service.AdoptanteService;
 import org.example.service.AnimalService;
+import org.example.service.EstadisticasService;
 import org.example.service.ExportacionService;
 import org.example.service.MetadatosService;
 import org.example.service.RefugioService;
 import org.example.ui.MenuAdopciones;
 import org.example.ui.MenuAdoptantes;
 import org.example.ui.MenuAnimales;
+import org.example.ui.MenuEstadisticas;
 import org.example.ui.MenuMetadatos;
 import org.example.ui.MenuPrincipal;
 import org.example.ui.MenuRefugio;
@@ -45,6 +48,7 @@ public class Main {
             AdopcionService adopcionService = new AdopcionService(adopcionRepository, animalRepository, adoptanteRepository);
             RefugioService refugioService = new RefugioService(new RefugioRepository());
             MetadatosService metadatosService = new MetadatosService(new MetadatosRepository());
+            EstadisticasService estadisticasService = new EstadisticasService(new EstadisticasRepository(), adopcionRepository);
             ExportacionService exportacionService = new ExportacionService();
 
             refugioService.crearSiNoExiste();
@@ -55,7 +59,8 @@ public class Main {
                     new MenuAdoptantes(adoptanteService, adopcionService, exportacionService),
                     new MenuAdopciones(adopcionService, exportacionService),
                     new MenuRefugio(refugioService),
-                    new MenuMetadatos(metadatosService, exportacionService)
+                    new MenuMetadatos(metadatosService, exportacionService),
+                    new MenuEstadisticas(estadisticasService, adoptanteService, exportacionService)
             );
 
             menuPrincipal.mostrar();

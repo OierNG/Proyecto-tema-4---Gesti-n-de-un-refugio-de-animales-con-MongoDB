@@ -4,9 +4,6 @@ import org.example.dto.MetadatosBD;
 import org.example.dto.MetadatosColeccion;
 import org.example.service.ExportacionService;
 import org.example.service.MetadatosService;
-import org.example.util.Consola;
-
-import java.nio.file.Path;
 
 public class MenuMetadatos extends MenuBase {
 
@@ -36,7 +33,7 @@ public class MenuMetadatos extends MenuBase {
             case 1 -> baseDatos(metadatos);
             case 2 -> mostrarLista(metadatos.colecciones());
             case 3 -> indices(metadatos);
-            case 4 -> exportar(metadatos);
+            case 4 -> exportar(exportacionService, metadatos, "metadatos");
         }
     }
 
@@ -56,13 +53,5 @@ public class MenuMetadatos extends MenuBase {
             System.out.println("\n" + coleccion.nombre() + ":");
             mostrarLista(coleccion.indices());
         }
-    }
-
-    private void exportar(MetadatosBD metadatos) {
-        int formato = Consola.leerEntero("Formato (1 = JSON, 2 = XML): ", 1, 2);
-        Path fichero = formato == 1
-                ? exportacionService.exportarJSON(metadatos, "metadatos")
-                : exportacionService.exportarXML(metadatos, "metadatos");
-        exito("Exportado en: " + fichero.toAbsolutePath());
     }
 }
