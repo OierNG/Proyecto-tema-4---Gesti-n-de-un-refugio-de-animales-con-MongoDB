@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.Arrays;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -221,6 +222,22 @@ public class Consola {
         System.out.println("  0. Cualquiera");
         int opcion = leerEntero("Opción: ", 0, opciones.length);
         return opcion == 0 ? null : opciones[opcion - 1];
+    }
+
+    // Se devuelve char[] y no String porque es lo que usa PBEKeySpec para calcular el hash
+    public static char[] leerContrasena(String mensaje) {
+        return leerLinea(mensaje).toCharArray();
+    }
+
+    // Se pide dos veces para evitar errores al escribirla
+    public static char[] leerNuevaContrasena() {
+        while (true) {
+            char[] contrasena = leerContrasena("Nueva contraseña: ");
+            if (Arrays.equals(contrasena, leerContrasena("Repite la contraseña: "))) {
+                return contrasena;
+            }
+            error("Las contraseñas no coinciden.");
+        }
     }
 
     public static boolean confirmar(String mensaje) {

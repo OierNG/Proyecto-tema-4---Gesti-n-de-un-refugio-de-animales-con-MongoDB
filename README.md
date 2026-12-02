@@ -47,8 +47,11 @@ La aplicación se conecta con el usuario `admin` / `admin123` (ver `util/MongoUt
 1. Abrir la carpeta `Proyecto4_Chej_eta_Oier` en IntelliJ como proyecto Maven.
 2. Esperar a que descargue las dependencias del `pom.xml`.
 3. Ejecutar `org.example.Main`.
+4. La primera vez se pide crear el usuario administrador. Después hay que iniciar sesión
+   (3 intentos como máximo).
 
-Los ficheros exportados se guardan en la carpeta `exportaciones/`.
+Los ficheros exportados se guardan en la carpeta `exportaciones/`. Los usuarios (`usuarios.dat`,
+fichero binario) y el registro de sesiones (`sesiones.log`) se guardan en la carpeta `datos/`.
 
 ## Base de datos
 Base de datos `refugio`:

@@ -40,3 +40,6 @@ exportaciones/
 
 ### Mac OS ###
 .DS_Store
+
+### Usuarios y registro de sesiones (se crean al arrancar) ###
+datos/
