@@ -8,6 +8,7 @@ adopciones de un refugio.
 - MongoDB 8 (MongoDB Java Driver, sin ORM/ODM)
 - Jackson (exportación a JSON y XML)
 - Maven
+- JUnit 5 (tests)
 - IntelliJ IDEA
 
 ## Estructura del repositorio
@@ -52,6 +53,14 @@ La aplicación se conecta con el usuario `admin` / `admin123` (ver `util/MongoUt
 
 Los ficheros exportados se guardan en la carpeta `exportaciones/`. Los usuarios (`usuarios.dat`,
 fichero binario) y el registro de sesiones (`sesiones.log`) se guardan en la carpeta `datos/`.
+
+### 3. Ejecutar los tests
+En IntelliJ: clic derecho sobre `src/test/java` → *Run 'All Tests'*. También con Maven:
+```bash
+mvn test
+```
+Los tests de base de datos usan una base de datos aparte, `refugio_test`, que se vacía antes de cada
+test, así que no tocan los datos de la aplicación. Necesitan MongoDB arrancado; si no lo está, se omiten.
 
 ## Base de datos
 Base de datos `refugio`:

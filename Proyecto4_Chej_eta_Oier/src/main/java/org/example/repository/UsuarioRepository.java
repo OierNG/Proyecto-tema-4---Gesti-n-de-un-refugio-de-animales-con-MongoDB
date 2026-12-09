@@ -17,14 +17,23 @@ import java.util.List;
 // Usuarios en un fichero binario: número de usuarios y, por cada uno, nombre + salt + hash
 public class UsuarioRepository {
 
-    private static final Path FICHERO = Path.of("datos", "usuarios.dat");
+    private final Path fichero;
+
+    public UsuarioRepository() {
+        this(Path.of("datos", "usuarios.dat"));
+    }
+
+    // Los tests usan un fichero en una carpeta temporal
+    public UsuarioRepository(Path fichero) {
+        this.fichero = fichero;
+    }
 
     public List<Usuario> cargar() {
         List<Usuario> usuarios = new ArrayList<>();
-        if (!Files.exists(FICHERO)) {
+        if (!Files.exists(fichero)) {
             return usuarios;
         }
-        try (DataInputStream entrada = new DataInputStream(new FileInputStream(FICHERO.toFile()))) {
+        try (DataInputStream entrada = new DataInputStream(new FileInputStream(fichero.toFile()))) {
             int total = entrada.readInt();
             for (int i = 0; i < total; i++) {
                 String nombre = entrada.readUTF();
@@ -33,7 +42,7 @@ public class UsuarioRepository {
                 usuarios.add(new Usuario(nombre, salt, hash));
             }
         } catch (EOFException e) {
-            throw new RefugioException("El fichero de usuarios está dañado: " + FICHERO.toAbsolutePath(), e);
+            throw new RefugioException("El fichero de usuarios está dañado: " + fichero.toAbsolutePath(), e);
         } catch (IOException e) {
             throw new RefugioException("No se pudo leer el fichero de usuarios.", e);
         }
@@ -43,8 +52,8 @@ public class UsuarioRepository {
     // Se reescribe el fichero entero: son pocos usuarios
     public void guardar(List<Usuario> usuarios) {
         try {
-            Files.createDirectories(FICHERO.getParent());
-            try (DataOutputStream salida = new DataOutputStream(new FileOutputStream(FICHERO.toFile()))) {
+            Files.createDirectories(fichero.toAbsolutePath().getParent());
+            try (DataOutputStream salida = new DataOutputStream(new FileOutputStream(fichero.toFile()))) {
                 salida.writeInt(usuarios.size());
                 for (Usuario usuario : usuarios) {
                     salida.writeUTF(usuario.getNombre());

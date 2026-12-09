@@ -13,7 +13,8 @@ public class MongoUtil {
     // Credenciales del docker-compose.yml. Si MongoDB no responde en 3 segundos se avisa en vez de esperar los 30 por defecto
     private static final String URI =
             "mongodb://admin:admin123@localhost:27017/?authSource=admin&serverSelectionTimeoutMS=3000";
-    public static final String BASE_DATOS = "refugio";
+    // Los tests usan otra base de datos (refugio_test) para no tocar los datos reales
+    public static final String BASE_DATOS = System.getProperty("refugio.bd", "refugio");
 
     private static MongoClient cliente;
 
